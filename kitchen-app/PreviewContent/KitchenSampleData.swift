@@ -22,6 +22,17 @@ enum KitchenSampleData {
         context.insert(milk)
         context.insert(salt)
         context.insert(tag)
+        let breakfast = Category(name: "Завтраки")
+        let eggsCategory = Category(name: "Блюда из яиц")
+        let porridge = Category(name: "Каши")
+        context.insert(breakfast)
+        context.insert(eggsCategory)
+        context.insert(porridge)
+        eggsCategory.parent = breakfast
+        porridge.parent = breakfast
+        recipe.category = eggsCategory
+        context.insert(ShoppingItem(name: eggs.name, quantity: 6, unit: "шт", ingredient: eggs))
+        context.insert(ShoppingItem(name: "Бумажные полотенца", quantity: 1, unit: "уп"))
         recipe.tags = [tag]
         recipe.steps = [
             Step(durationMinutes: 2, text: "Взбить яйца с молоком", position: 0),

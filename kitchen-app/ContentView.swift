@@ -18,6 +18,12 @@ struct ContentView: View {
     private var isShowingIngredients = false
 
     @State
+    private var isShowingCategories = false
+
+    @State
+    private var isShowingShoppingList = false
+
+    @State
     private var path: [Recipe] = []
 
     var body: some View {
@@ -65,6 +71,16 @@ struct ContentView: View {
                         isShowingIngredients = true
                     }
                 }
+                ToolbarItem(placement: .bottomBar) {
+                    Button("Категории", systemImage: "folder") {
+                        isShowingCategories = true
+                    }
+                }
+                ToolbarItem(placement: .bottomBar) {
+                    Button("Покупки", systemImage: "cart") {
+                        isShowingShoppingList = true
+                    }
+                }
             }
         }
         .sheet(isPresented: $isAddingRecipe) {
@@ -75,6 +91,12 @@ struct ContentView: View {
         }
         .sheet(isPresented: $isShowingIngredients) {
             IngredientsView()
+        }
+        .sheet(isPresented: $isShowingCategories) {
+            CategoriesView()
+        }
+        .sheet(isPresented: $isShowingShoppingList) {
+            ShoppingListView()
         }
     }
 }

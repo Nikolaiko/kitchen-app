@@ -25,6 +25,12 @@ struct EditRecipeView: View {
     private var saveError: String?
 
     @State
+    private var addedShoppingItems: Int?
+
+    @State
+    private var isShowingShoppingList = false
+
+    @State
     private var isAddingIngredient = false
 
     @State
@@ -49,6 +55,11 @@ struct EditRecipeView: View {
                 excludedRecipe: recipe
             )
 
+            CategoryPickerRow(selection: Binding(
+                get: { recipe.category },
+                set: { updateCategory($0) }
+            ))
+
             Section("Ингредиенты") {
                 ForEach(recipe.orderedIngredients) { item in
                     RecipeIngredientRow(
@@ -66,6 +77,14 @@ struct EditRecipeView: View {
                 Button("Добавить ингредиент", systemImage: "plus.circle.fill") {
                     isAddingIngredient = true
                 }
+                Button("Добавить ингредиенты в покупки", systemImage: "cart.badge.plus") {
+                    do {
+                        addedShoppingItems = try ShoppingListActions.addIngredients(of: recipe, in: modelContext)
+                    } catch {
+                        saveError = error.localizedDescription
+                    }
+                }
+                .disabled(!recipe.ingredients.contains { $0.ingredient != nil })
             }
 
             EquipmentSection(items: $recipe.equipment)
@@ -119,6 +138,21 @@ struct EditRecipeView: View {
         .sheet(isPresented: $isAddingIngredient) {
             AddRecipeIngredientView(onAdd: addIngredient)
         }
+        .sheet(isPresented: $isShowingShoppingList) {
+            ShoppingListView()
+        }
+        .alert("Добавлено в покупки", isPresented: Binding(
+            get: { addedShoppingItems != nil },
+            set: { if !$0 { addedShoppingItems = nil } }
+        )) {
+            Button("Открыть список") {
+                addedShoppingItems = nil
+                isShowingShoppingList = true
+            }
+            Button("ОК", role: .cancel) { addedShoppingItems = nil }
+        } message: {
+            Text("Добавлено пунктов: \(addedShoppingItems ?? 0)")
+        }
         .alert("Не удалось сохранить изменения", isPresented: Binding(
             get: { saveError != nil },
             set: { if !$0 { saveError = nil } }
@@ -126,6 +160,17 @@ struct EditRecipeView: View {
             Button("ОК", role: .cancel) { saveError = nil }
         } message: {
             Text(saveError ?? "")
+        }
+    }
+
+    private func updateCategory(_ category: Category?) {
+        let previousCategory = recipe.category
+        recipe.category = category
+        do {
+            try modelContext.save()
+        } catch {
+            recipe.category = previousCategory
+            saveError = error.localizedDescription
         }
     }
 

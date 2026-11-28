@@ -77,7 +77,7 @@ struct IngredientsView: View {
                 } header: {
                     Text("Все ингредиенты")
                 } footer: {
-                    Text("Нажмите на ингредиент, чтобы переименовать его во всех рецептах. Удалить можно только ингредиент, который не используется.")
+                    Text("Нажмите на ингредиент, чтобы переименовать его во всех рецептах. Ингредиент из состава рецепта удалить нельзя. Его пункты в списке покупок при удалении сохранятся.")
                 }
             }
             .navigationTitle("Ингредиенты")
@@ -138,15 +138,10 @@ struct IngredientsView: View {
     }
 
     private func deleteIngredient(_ ingredient: Ingredient) {
-        // В проверке на iOS 27 .deny не остановил удаление при save(), поэтому проверяем связь явно.
-        guard ingredient.recipeIngredients.isEmpty else {
-            errorMessage = "Ингредиент «\(ingredient.name)» используется в рецептах. Сначала уберите его из их состава."
-            return
-        }
-        if editingIngredient == ingredient { resetEditor() }
-        modelContext.delete(ingredient)
+        let wasEditing = editingIngredient == ingredient
         do {
-            try modelContext.save()
+            try IngredientDeletion.delete(ingredient, in: modelContext)
+            if wasEditing { resetEditor() }
         } catch {
             errorMessage = error.localizedDescription
         }

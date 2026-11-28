@@ -30,6 +30,9 @@ struct AddRecipeView: View {
     private var selectedBasedOn: Recipe?
 
     @State
+    private var selectedCategory: Category?
+
+    @State
     private var newTagName: String = ""
 
     @State
@@ -81,6 +84,7 @@ struct AddRecipeView: View {
                         step: 5)
 
                 BasedOnPicker(selection: $selectedBasedOn, excludedRecipe: draft)
+                CategoryPickerRow(selection: $selectedCategory)
 
                 Section("Ингредиенты") {
                     ForEach(ingredientDrafts) { item in
@@ -217,6 +221,7 @@ struct AddRecipeView: View {
         draft.coverPhoto = data
         modelContext.insert(draft)
         draft.basedOn = selectedBasedOn
+        draft.category = selectedCategory
         draft.tags = selectedTags
         draft.ingredients = ingredientDrafts.enumerated().map { position, item in
             item.makeModel(position: position)
