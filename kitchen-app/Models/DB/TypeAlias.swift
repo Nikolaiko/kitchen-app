@@ -7,7 +7,7 @@
 
 import Foundation
 
-typealias CurrentSchema = SchemaV2
+typealias CurrentSchema = SchemaV3_2
 
 typealias DBRecipe = CurrentSchema.DBRecipe
 typealias DBStep = CurrentSchema.DBStep

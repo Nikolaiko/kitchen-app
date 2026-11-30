@@ -64,6 +64,14 @@ struct EditRecipeView: View {
 
             Toggle(isOn: $recipe.isFavorite, label: { Text("Избранное:") })
 
+            BasedOnPicker(
+                selection: Binding(
+                    get: { recipe.basedOn },
+                    set: { updateBasedOn($0) }
+                ),
+                excludedRecipe: recipe
+            )
+
             Section("Ингредиенты") {
                 ForEach(recipe.orderedIngredients) { item in
                     RecipeIngridientRowView(
@@ -180,6 +188,18 @@ struct EditRecipeView: View {
     private var canAddTag: Bool {
         !trimmedTagName.isEmpty && !recipe.tags.contains {
             $0.name.localizedCaseInsensitiveCompare(trimmedTagName) == .orderedSame
+        }
+    }
+
+    private func updateBasedOn(_ baseRecipe: DBRecipe?) {
+        let previousRecipe = recipe.basedOn
+        recipe.basedOn = baseRecipe
+
+        do {
+            try modelContext.save()
+        } catch {
+            recipe.basedOn = previousRecipe
+            errorMessage = error.localizedDescription
         }
     }
 
