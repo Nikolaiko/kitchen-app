@@ -31,6 +31,9 @@ struct EditRecipeView: View {
     private var isShowingShoppingList = false
 
     @State
+    private var isAddingCookingLog = false
+
+    @State
     private var isAddingIngredient = false
 
     @State
@@ -59,6 +62,10 @@ struct EditRecipeView: View {
                 get: { recipe.category },
                 set: { updateCategory($0) }
             ))
+
+            CookingLogSection(recipe: recipe) {
+                isAddingCookingLog = true
+            }
 
             Section("Ингредиенты") {
                 ForEach(recipe.orderedIngredients) { item in
@@ -140,6 +147,9 @@ struct EditRecipeView: View {
         }
         .sheet(isPresented: $isShowingShoppingList) {
             ShoppingListView()
+        }
+        .sheet(isPresented: $isAddingCookingLog) {
+            AddCookingLogView(recipe: recipe)
         }
         .alert("Добавлено в покупки", isPresented: Binding(
             get: { addedShoppingItems != nil },

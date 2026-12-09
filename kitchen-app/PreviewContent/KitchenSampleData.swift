@@ -31,6 +31,12 @@ enum KitchenSampleData {
         eggsCategory.parent = breakfast
         porridge.parent = breakfast
         recipe.category = eggsCategory
+        context.insert(CookingLog(
+            recipe: recipe,
+            cookedAt: .now.addingTimeInterval(-86_400),
+            rating: 5,
+            notes: "Получился нежным. В следующий раз добавлю зелень."
+        ))
         context.insert(ShoppingItem(name: eggs.name, quantity: 6, unit: "шт", ingredient: eggs))
         context.insert(ShoppingItem(name: "Бумажные полотенца", quantity: 1, unit: "уп"))
         recipe.tags = [tag]

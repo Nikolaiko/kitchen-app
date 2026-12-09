@@ -1,6 +1,6 @@
 import Foundation
 
-typealias CurrentSchema = SchemaV3_3
+typealias CurrentSchema = SchemaV3_4
 
 typealias Recipe = CurrentSchema.Recipe
 typealias Step = CurrentSchema.Step
@@ -9,3 +9,4 @@ typealias RecipeIngredient = CurrentSchema.RecipeIngredient
 typealias Tag = CurrentSchema.Tag
 typealias Category = CurrentSchema.Category
 typealias ShoppingItem = CurrentSchema.ShoppingItem
+typealias CookingLog = CurrentSchema.CookingLog
