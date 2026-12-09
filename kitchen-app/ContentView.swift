@@ -21,6 +21,9 @@ struct ContentView: View {
     @State
     private var isShowingIngredients = false
 
+    @State
+    private var isShowingShoppingItems = false
+
     var body: some View {
         NavigationStack(path: $path) {
             List(recipes) { recipe in
@@ -69,6 +72,11 @@ struct ContentView: View {
                         isShowingIngredients = true
                     }
                 }
+                ToolbarItem(placement: .bottomBar) {
+                    Button("Покупки", systemImage: "cart") {
+                        isShowingShoppingItems = true
+                    }
+                }
             }
         }
         .sheet(isPresented: $isAdding) {
@@ -79,6 +87,9 @@ struct ContentView: View {
         }
         .sheet(isPresented: $isShowingIngredients) {
             IngridientView()
+        }
+        .sheet(isPresented: $isShowingShoppingItems) {
+            ShoppingListView()
         }
     }
 }
