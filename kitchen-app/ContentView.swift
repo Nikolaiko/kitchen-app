@@ -24,6 +24,9 @@ struct ContentView: View {
     private var isShowingShoppingList = false
 
     @State
+    private var isShowingMealPlan = false
+
+    @State
     private var path: [Recipe] = []
 
     var body: some View {
@@ -81,6 +84,11 @@ struct ContentView: View {
                         isShowingShoppingList = true
                     }
                 }
+                ToolbarItem(placement: .bottomBar) {
+                    Button("План питания", systemImage: "calendar") {
+                        isShowingMealPlan = true
+                    }
+                }
             }
         }
         .sheet(isPresented: $isAddingRecipe) {
@@ -97,6 +105,9 @@ struct ContentView: View {
         }
         .sheet(isPresented: $isShowingShoppingList) {
             ShoppingListView()
+        }
+        .sheet(isPresented: $isShowingMealPlan) {
+            MealPlanView()
         }
     }
 }

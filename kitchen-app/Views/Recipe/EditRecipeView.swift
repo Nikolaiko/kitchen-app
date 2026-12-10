@@ -34,6 +34,9 @@ struct EditRecipeView: View {
     private var isAddingCookingLog = false
 
     @State
+    private var isPlanningMeal = false
+
+    @State
     private var isAddingIngredient = false
 
     @State
@@ -65,6 +68,12 @@ struct EditRecipeView: View {
 
             CookingLogSection(recipe: recipe) {
                 isAddingCookingLog = true
+            }
+
+            Section("План питания") {
+                Button("Запланировать этот рецепт", systemImage: "calendar.badge.plus") {
+                    isPlanningMeal = true
+                }
             }
 
             Section("Ингредиенты") {
@@ -150,6 +159,9 @@ struct EditRecipeView: View {
         }
         .sheet(isPresented: $isAddingCookingLog) {
             AddCookingLogView(recipe: recipe)
+        }
+        .sheet(isPresented: $isPlanningMeal) {
+            MealPlanEntryEditor(recipe: recipe)
         }
         .alert("Добавлено в покупки", isPresented: Binding(
             get: { addedShoppingItems != nil },

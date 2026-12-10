@@ -31,6 +31,10 @@ enum KitchenSampleData {
         eggsCategory.parent = breakfast
         porridge.parent = breakfast
         recipe.category = eggsCategory
+        let morning = Calendar.current.startOfDay(for: .now).addingTimeInterval(9 * 3600)
+        context.insert(RecipeMeal(recipe: recipe, plannedAt: morning, servings: 2))
+        context.insert(CustomMeal(title: "Бутерброд с сыром", plannedAt: morning.addingTimeInterval(3 * 3600), estimatedCalories: 250))
+        context.insert(EatingOut(title: "Ужин с друзьями", plannedAt: morning.addingTimeInterval(10 * 3600), placeName: "Кафе у дома"))
         context.insert(CookingLog(
             recipe: recipe,
             cookedAt: .now.addingTimeInterval(-86_400),

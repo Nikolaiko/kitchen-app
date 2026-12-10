@@ -4,6 +4,7 @@ import PhotosUI
 
 struct AddCookingLogView: View {
     let recipe: Recipe
+    var plannedMeal: RecipeMeal? = nil
 
     @Environment(\.dismiss) private var dismiss
     @Environment(\.modelContext) private var modelContext
@@ -22,6 +23,9 @@ struct AddCookingLogView: View {
             Form {
                 Section {
                     LabeledContent("Рецепт", value: recipe.title)
+                    if let plannedMeal {
+                        LabeledContent("По плану", value: plannedMeal.plannedAt.formatted(date: .abbreviated, time: .shortened))
+                    }
                     DatePicker(
                         "Когда приготовили",
                         selection: $cookedAt,
@@ -111,28 +115,22 @@ struct AddCookingLogView: View {
 
     private func save() {
         guard !isLoadingPhoto else { return }
-        guard !recipe.isDeleted else {
-            errorMessage = "Этот рецепт уже удалён. Закройте форму и выберите другой рецепт."
-            return
-        }
-        // Создаём модель только при сохранении: отмена формы не оставляет запись в истории.
-        let log = CookingLog(
-            recipe: recipe,
-            cookedAt: cookedAt,
-            rating: rating,
-            notes: notes.trimmingCharacters(in: .whitespacesAndNewlines),
-            photo: photoData
-        )
-        modelContext.insert(log)
         do {
-            try modelContext.save()
+            try CookingLogActions.add(
+                recipe: recipe,
+                plannedMeal: plannedMeal,
+                cookedAt: cookedAt,
+                rating: rating,
+                notes: notes.trimmingCharacters(in: .whitespacesAndNewlines),
+                photo: photoData,
+                in: modelContext
+            )
             dismiss()
         } catch {
-            log.recipe = nil
-            modelContext.delete(log)
             errorMessage = error.localizedDescription
         }
     }
+
 }
 
 #Preview(traits: .sampleData) {
