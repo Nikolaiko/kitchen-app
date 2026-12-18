@@ -10,7 +10,10 @@ import SwiftData
 
 enum KitchenAppMigrations: SchemaMigrationPlan {
     static var schemas: [any VersionedSchema.Type] {
-        [SchemaV1.self, SchemaV1_1.self, SchemaV2.self, SchemaV3_1.self, SchemaV3_2.self, SchemaV3_3.self, SchemaV3_4.self, SchemaV4.self]
+        [
+            SchemaV1.self, SchemaV1_1.self, SchemaV2.self, SchemaV3_1.self,
+            SchemaV3_2.self, SchemaV3_3.self, SchemaV3_4.self, SchemaV4.self, SchemaV5.self
+        ]
     }
 
     static let renameStepTimer = MigrationStage.lightweight(
@@ -43,7 +46,15 @@ enum KitchenAppMigrations: SchemaMigrationPlan {
         toVersion: SchemaV4.self
     )
 
+    static let addingPantry = MigrationStage.lightweight(
+        fromVersion: SchemaV4.self,
+        toVersion: SchemaV5.self
+    )
+
     static var stages: [MigrationStage] {
-        [renameStepTimer, migrateTextIngridients, addingBasedOnToRecipe, addingCategories, addingShoppingItems, addingInheritance, addingInheritance_1]
+        [
+            renameStepTimer, migrateTextIngridients, addingBasedOnToRecipe, addingCategories,
+            addingShoppingItems, addingInheritance, addingInheritance_1, addingPantry
+        ]
     }
 }

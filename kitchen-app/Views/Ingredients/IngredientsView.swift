@@ -59,6 +59,11 @@ struct IngredientsView: View {
                                             .font(.caption)
                                             .foregroundStyle(.secondary)
                                     }
+                                    if !ingredient.pantryItems.isEmpty {
+                                        Text("Есть в кладовке")
+                                            .font(.caption)
+                                            .foregroundStyle(.secondary)
+                                    }
                                 }
                                 Spacer()
                                 Image(systemName: "pencil")
@@ -77,7 +82,7 @@ struct IngredientsView: View {
                 } header: {
                     Text("Все ингредиенты")
                 } footer: {
-                    Text("Нажмите на ингредиент, чтобы переименовать его во всех рецептах. Ингредиент из состава рецепта удалить нельзя. Его пункты в списке покупок при удалении сохранятся.")
+                    Text("Нажмите на ингредиент, чтобы переименовать его. Пока он есть в рецептах или кладовке, удалить его нельзя. При удалении покупки сохранятся.")
                 }
             }
             .navigationTitle("Ингредиенты")

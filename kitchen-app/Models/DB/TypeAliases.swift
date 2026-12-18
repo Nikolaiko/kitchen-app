@@ -1,10 +1,11 @@
 import Foundation
 
-typealias CurrentSchema = SchemaV4
+typealias CurrentSchema = SchemaV5
 
 typealias Recipe = CurrentSchema.Recipe
 typealias Step = CurrentSchema.Step
 typealias Ingredient = CurrentSchema.Ingredient
+typealias PantryItem = CurrentSchema.PantryItem
 typealias RecipeIngredient = CurrentSchema.RecipeIngredient
 typealias Tag = CurrentSchema.Tag
 typealias Category = CurrentSchema.Category

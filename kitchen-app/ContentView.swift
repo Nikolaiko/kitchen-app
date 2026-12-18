@@ -24,6 +24,9 @@ struct ContentView: View {
     private var isShowingShoppingList = false
 
     @State
+    private var isShowingPantry = false
+
+    @State
     private var isShowingMealPlan = false
 
     @State
@@ -80,6 +83,11 @@ struct ContentView: View {
                     }
                 }
                 ToolbarItem(placement: .bottomBar) {
+                    Button("Кладовка", systemImage: "cabinet") {
+                        isShowingPantry = true
+                    }
+                }
+                ToolbarItem(placement: .bottomBar) {
                     Button("Покупки", systemImage: "cart") {
                         isShowingShoppingList = true
                     }
@@ -105,6 +113,9 @@ struct ContentView: View {
         }
         .sheet(isPresented: $isShowingShoppingList) {
             ShoppingListView()
+        }
+        .sheet(isPresented: $isShowingPantry) {
+            PantryView()
         }
         .sheet(isPresented: $isShowingMealPlan) {
             MealPlanView()
